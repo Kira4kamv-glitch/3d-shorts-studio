@@ -16,7 +16,7 @@ on:
         default: "0.5"
       composition:
         description: "Remotion composition id"
-        default: "VendingShort"
+        default: "Vending3DShort"
       entry:
         description: "Remotion entry"
         default: "src/index.ts"
