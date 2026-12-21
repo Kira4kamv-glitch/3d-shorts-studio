@@ -311,7 +311,7 @@ export class VendingWorld {
       const tex = paintTex(640, 1024, (g, w, hh) => paintFacade(g, w, hh, {
         wall: wallCols[bi % wallCols.length], trim: trims[bi % trims.length], cols, rows,
         lit: [lits[bi % 5], lits[(bi + 2) % 5], lits[(bi + 4) % 5]], seed: 3 + bi * 17,
-        sign: ["ラーメン", "居酒屋", "カラオケ", "VENDING", "ホテル", "24H"][bi % 6], signCol: ["#ff5fb0", "#ffb02e", "#3fe0ff", "#ffcf4d", "#b07aff", "#7dffb0"].slice(bi % 6, (bi % 6) + 3).length === 3 ? ([["#ff5fb0", "#5a1038", "#ffd6ea"], ["#ffb02e", "#5a3008", "#fff0c0"], ["#3fe0ff", "#0c3a5a", "#e0fbff"], ["#ffcf4d", "#5a3a08", "#fff6cc"], ["#b07aff", "#34125a", "#efe0ff"], ["#7dffb0", "#0e4a2c", "#eafff2"]][bi % 6] as [string, string, string]) : undefined,
+        sign: ["RAMEN", "IZAKAYA", "KARAOKE", "VENDING", "HOTEL", "24H"][bi % 6], signCol: ["#ff5fb0", "#ffb02e", "#3fe0ff", "#ffcf4d", "#b07aff", "#7dffb0"].slice(bi % 6, (bi % 6) + 3).length === 3 ? ([["#ff5fb0", "#5a1038", "#ffd6ea"], ["#ffb02e", "#5a3008", "#fff0c0"], ["#3fe0ff", "#0c3a5a", "#e0fbff"], ["#ffcf4d", "#5a3a08", "#fff6cc"], ["#b07aff", "#34125a", "#efe0ff"], ["#7dffb0", "#0e4a2c", "#eafff2"]][bi % 6] as [string, string, string]) : undefined,
       }));
       const mat = mapped(tex, 0.95);
       addPlane(R, len, h, mat, side * 5.59, h / 2, zc, side < 0 ? Math.PI / 2 : -Math.PI / 2);
@@ -326,11 +326,11 @@ export class VendingWorld {
 
     // ---------- protruding neon signs facing down the street ----------
     const signDefs: { x: number; z: number; y: number; text: string[]; col: [string, string, string]; vertical?: boolean; w: number; h: number }[] = [
-      { x: -5.16, z: 3.3, y: 5.1, text: ["ラ", "ー", "メ", "ン"], col: ["#ff4d7a", "#5a0f2e", "#ffd6e2"], w: 0.92, h: 2.7 },
-      { x: 5.16, z: 4.3, y: 5.5, text: ["居", "酒", "屋"], col: ["#ffb02e", "#5a2a08", "#fff0c0"], w: 0.95, h: 2.3 },
-      { x: -5.16, z: 6.4, y: 5.4, text: ["カ", "ラ", "オ", "ケ"], col: ["#3fe0ff", "#0c3a5a", "#e0fbff"], w: 0.92, h: 2.8 },
-      { x: 5.16, z: 7.8, y: 5.0, text: ["カ", "プ", "セ", "ル"], col: ["#ff5fb0", "#571244", "#ffe0f4"], w: 0.92, h: 2.8 },
-      { x: -5.16, z: 9.8, y: 5.7, text: ["ホ", "テ", "ル"], col: ["#8f7bff", "#2a1b6a", "#e8e0ff"], w: 0.92, h: 2.3 },
+      { x: -5.16, z: 3.3, y: 5.1, text: ["R", "A", "M", "E", "N"], col: ["#ff4d7a", "#5a0f2e", "#ffd6e2"], w: 0.92, h: 2.9 },
+      { x: 5.16, z: 4.3, y: 5.5, text: ["I", "Z", "A", "K", "A"], col: ["#ffb02e", "#5a2a08", "#fff0c0"], w: 0.95, h: 2.9 },
+      { x: -5.16, z: 6.4, y: 5.4, text: ["K", "A", "R", "A", "O"], col: ["#3fe0ff", "#0c3a5a", "#e0fbff"], w: 0.92, h: 2.9 },
+      { x: 5.16, z: 7.8, y: 5.0, text: ["H", "O", "T", "E", "L"], col: ["#ff5fb0", "#571244", "#ffe0f4"], w: 0.92, h: 2.9 },
+      { x: -5.16, z: 9.8, y: 5.7, text: ["S", "U", "S", "H", "I"], col: ["#8f7bff", "#2a1b6a", "#e8e0ff"], w: 0.92, h: 2.3 },
       { x: 5.16, z: 11.4, y: 5.3, text: ["2", "4", "H"], col: ["#7dffb0", "#0e4a2c", "#eafff2"], w: 0.92, h: 2.2 },
       { x: -5.15, z: 12.9, y: 5.5, text: ["V", "E", "N", "D"], col: ["#ffcf4d", "#5a3a08", "#fff6cc"], w: 0.92, h: 2.6 },
     ];

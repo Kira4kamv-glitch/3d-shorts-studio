@@ -506,7 +506,7 @@ export const drawLantern = (g: CanvasRenderingContext2D, col: [string, string, s
   p.stroke([[128, 248], [128, 286]], 9, "#e8b04a");
   g.save(); g.textAlign = "center"; g.textBaseline = "middle"; g.font = '800 62px "Baloo 2", sans-serif';
   g.lineWidth = 10; g.strokeStyle = INK; g.fillStyle = col[2];
-  g.strokeText("麺", 128, 140); g.fillText("麺", 128, 140);
+  g.strokeText("R", 128, 142); g.fillText("R", 128, 142);
   g.restore();
 };
 

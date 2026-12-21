@@ -241,9 +241,9 @@ export const paintHeader = (g: CanvasRenderingContext2D, w: number, h: number) =
   g.shadowColor = "#ff5a3c"; g.shadowBlur = 26;
   neonText(g, "RAMEN", w * 0.3, h * 0.5, h * 0.72, "#fff6e2", "#7a1420", 16);
   g.shadowColor = "#ffcf4d"; g.shadowBlur = 22;
-  neonText(g, "ラーメン", w * 0.66, h * 0.47, h * 0.5, "#ffe14d", "#6a2410", 12);
+  neonText(g, "HOT • FRESH", w * 0.67, h * 0.47, h * 0.42, "#ffe14d", "#6a2410", 12);
   g.shadowColor = "#7dffb0"; g.shadowBlur = 16;
-  neonText(g, "24H • HOT MEALS", w * 0.66, h * 0.79, h * 0.17, "#9dffc4", "none", 0);
+  neonText(g, "24H • HOT MEALS", w * 0.67, h * 0.79, h * 0.17, "#9dffc4", "none", 0);
   g.restore();
   // little bowl emblem left
   const b = bowlImg();
@@ -348,7 +348,7 @@ type MachineTheme = { body: C3; header: string; headCol: string; headTxt: string
 const MACHINES: Record<MachineKind, MachineTheme> = {
   coffee: { body: ["#2d63c9", "#193a86", "#5a94f0"], header: "HOT COFFEE", headCol: "#122250", headTxt: "#ffe9b8", cans: ["coffee", "coffee", "coffee", "coffee"], canCols: ["#f2a23c", "#2c5fb8", "#f2a23c", "#2c5fb8"], tag: "HOT", tagCol: "#ff5a3c" },
   corn: { body: ["#ffcf42", "#e09a1e", "#ffe98a"], header: "CORN SOUP", headCol: "#e8a51e", headTxt: "#fff8e8", cans: ["corn", "corn", "corn", "corn"], canCols: ["#ffd44a", "#fff3d6", "#ffd44a", "#fff3d6"], tag: "HOT", tagCol: "#ff5a3c" },
-  oden: { body: ["#e8483f", "#9c1f2c", "#ff7060"], header: "ODEN おでん", headCol: "#7a1420", headTxt: "#fff1dc", cans: ["oden", "oden", "oden", "oden"], canCols: ["#e8483f", "#fff1dc", "#e8483f", "#fff1dc"], tag: "HOT", tagCol: "#ff5a3c" },
+  oden: { body: ["#e8483f", "#9c1f2c", "#ff7060"], header: "ODEN", headCol: "#7a1420", headTxt: "#fff1dc", cans: ["oden", "oden", "oden", "oden"], canCols: ["#e8483f", "#fff1dc", "#e8483f", "#fff1dc"], tag: "HOT", tagCol: "#ff5a3c" },
   tea: { body: ["#2ea36a", "#176345", "#63d79a"], header: "GREEN TEA", headCol: "#144a33", headTxt: "#eafff2", cans: ["coffee", "coffee", "coffee", "coffee"], canCols: ["#2ea36a", "#c8f0d0", "#2ea36a", "#c8f0d0"], tag: "COLD", tagCol: "#2f7dd8" },
   soda: { body: ["#f0f2f8", "#b8c0d8", "#ffffff"], header: "SODA POP", headCol: "#2a4fa8", headTxt: "#fff8ec", cans: ["coffee", "coffee", "coffee", "coffee"], canCols: ["#e8483f", "#2d63c9", "#ffd44a", "#2ea36a"], tag: "COLD", tagCol: "#2f7dd8" },
   ramen: { body: ["#d8343f", "#8f1c2a", "#ff6b62"], header: "RAMEN", headCol: "#2a1848", headTxt: "#ffe27a", cans: ["oden", "oden", "oden", "oden"], canCols: ["#ffd44a", "#e8483f", "#ffd44a", "#e8483f"], tag: "HOT", tagCol: "#ff5a3c" },
@@ -410,7 +410,7 @@ export const paintMachine = (g: CanvasRenderingContext2D, w: number, h: number, 
   g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
   rr(g, X(0.16), Y(1.79), X(0.74), Y(0.045), 8); g.fillStyle = "rgba(255,255,255,0.22)"; g.fill();
   // footer strip
-  neonText(g, kind === "oden" ? "あったか〜い" : kind === "corn" ? "SWEET & HOT" : kind === "coffee" ? "FRESH & HOT" : "ICE COLD", X(0.53), Y(1.955), Y(0.075), "rgba(255,255,255,0.82)", "none", 0, FONT, 700);
+  neonText(g, kind === "oden" ? "HAPPY WINTER" : kind === "corn" ? "SWEET & HOT" : kind === "coffee" ? "FRESH & HOT" : "ICE COLD", X(0.53), Y(1.955), Y(0.075), "rgba(255,255,255,0.82)", "none", 0, FONT, 700);
   g.lineWidth = 10; g.strokeStyle = INK; g.strokeRect(5, 5, w - 10, h - 10);
 };
 
@@ -447,7 +447,7 @@ export const paintInterior = (g: CanvasRenderingContext2D, w: number, h: number)
     rr(g, i * nw + 10, 0, nw - 20, 132, 14); g.fillStyle = "#b8242c"; g.fill();
     g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
   }
-  neonText(g, "おかわり自由", w / 2, 70, 74, "#fff3d6", INK, 12);
+  neonText(g, "RAMEN • 24H", w / 2, 72, 72, "#fff3d6", INK, 12);
   // hanging lantern row
   for (let i = 0; i < 4; i++) {
     const lx = w * (0.13 + i * 0.246), ly = 208 + (i % 2) * 14;
@@ -510,7 +510,7 @@ export const paintWindow = (g: CanvasRenderingContext2D, w: number, h: number, m
   g.fillStyle = cg; g.fillRect(0, h * 0.64, w, 42);
   g.fillStyle = INK; g.fillRect(0, h * 0.64, w, 10);
   g.fillStyle = "#8f3f1c"; g.fillRect(0, h * 0.7, w, 10);
-  for (let i = 0; i < 5; i++) neonText(g, "ラーメン", w * (0.1 + i * 0.2), h * 0.83, 44, "rgba(255,225,170,0.5)", "none", 0);
+  for (let i = 0; i < 5; i++) neonText(g, "RAMEN", w * (0.1 + i * 0.2), h * 0.83, 44, "rgba(255,225,170,0.5)", "none", 0);
 
   const sillY = h * 0.715;
   if (mode === "idle") {
