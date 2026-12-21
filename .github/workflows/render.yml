@@ -1,0 +1,64 @@
+name: 3d-shorts-studio render
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills or render"
+        type: choice
+        options: [stills, render]
+        default: stills
+      frames:
+        description: "comma frames for stills (e.g. 0,400,800)"
+        default: "100,700,1400"
+      scale:
+        description: "0.5 for preview stills, 1.3333 for 1440x2560 final"
+        default: "0.5"
+      composition:
+        description: "Remotion composition id"
+        default: "VendingShort"
+      entry:
+        description: "Remotion entry"
+        default: "src/index.ts"
+      crf:
+        description: "h264 crf for final render"
+        default: "16"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Ensure Chrome
+        run: npx remotion browser ensure
+      - name: Render stills
+        if: ${{ inputs.mode == 'stills' }}
+        env:
+          FRAMES: ${{ inputs.frames }}
+          SCALE: ${{ inputs.scale }}
+          BRIDGE_COMP: ${{ inputs.composition }}
+          BRIDGE_ENTRY: ${{ inputs.entry }}
+        run: node scripts/bridge-stills.mjs out/still_ "$FRAMES" "$SCALE"
+      - name: Render full video
+        if: ${{ inputs.mode == 'render' }}
+        env:
+          SCALE: ${{ inputs.scale }}
+          CRF: ${{ inputs.crf }}
+        run: npx remotion render "${{ inputs.entry }}" "${{ inputs.composition }}" out/video.mp4 --codec h264 --crf "$CRF" --scale "$SCALE" --audio-codec aac
+      - name: Mux final audio (if mix present)
+        if: ${{ inputs.mode == 'render' && hashFiles('public/audio/final_mix.wav') != '' }}
+        run: |
+          ffmpeg -y -i out/video.mp4 -i public/audio/final_mix.wav -c:v copy -c:a aac -b:a 192k -shortest out/final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.mode == 'stills' && 'stills' || 'video' }}
+          path: |
+            out/*.jpg
+            out/*.mp4
+          if-no-files-found: error
