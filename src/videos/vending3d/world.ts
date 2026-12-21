@@ -260,7 +260,7 @@ export class Vending3DWorld {
     [3.2, 6.2, 9.2, 12.1].forEach((z, si2) => {
       const mat = lam3(`v3lantern${si2}`, () => ({ map: lanternStrTex(si2), alphaTest: 0.3, side: THREE.DoubleSide }), z);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(11.0, 2.55), mat);
-      m.position.set(0, 4.95, z); m.layers.set(N_INK); m.renderOrder = 1;
+      m.position.set(0, 5.95, z); m.layers.set(N_INK); m.renderOrder = 1;
       R.add(m); this.lanternStrs.push({ mesh: m, z });
     });
 
@@ -551,7 +551,7 @@ export class Vending3DWorld {
       }
       if (f >= 596) {
         const k = easeOutBack(env(596, 606, f));
-        if (k > 0.01) put.bang(0.52, 1.9, 1.38, 0.66 * k, -0.14);
+        if (k > 0.01) put.bang(0.52, 1.72, 1.38, 0.56 * k, -0.14);
       }
     } else if (name === "blackout") {
       placeHero("hero|blackoutBack", heroDraw("neutral", "back"), [0.28, 0, 1.78], 1.0, 0.84);
@@ -565,8 +565,9 @@ export class Vending3DWorld {
       if (f >= 733 && f < 752) { expr = "shock"; pose = "stand"; }
       else if (f >= 752) { expr = f < 762 ? "star" : "cheer"; pose = f < 762 ? "stand" : "cheer"; }
       const bob = f >= 752 ? 0.05 * Math.abs(Math.sin((f - 752) * 0.35)) : 0;
-      placeHero(`hero|flips|${expr}|${pose}`, heroDraw(expr, pose), [-0.98, bob, 1.34], 1.0, lerp(0.88, 1, env(734, 756, f)));
-      blobAt(-0.98, 1.34, 0.66, 0.48);
+      const hx = lerp(-0.6, -0.98, env(742, 758, f));
+      placeHero(`hero|flips|${expr}|${pose}`, heroDraw(expr, pose), [hx, bob, 1.34], 1.0, lerp(0.88, 1, env(734, 756, f)));
+      blobAt(hx, 1.34, 0.66, 0.48);
     } else if (name === "finale") {
       const j = heroJump(f);
       const expr: HeroExpr = f < 812 ? "cheer" : "happy";
