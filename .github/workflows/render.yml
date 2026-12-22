@@ -23,6 +23,9 @@ on:
       crf:
         description: "h264 crf for final render"
         default: "16"
+      frames_range:
+        description: "optional frame range for a render part (e.g. 0-104); empty = full video"
+        default: ""
 
 jobs:
   render:
@@ -50,9 +53,13 @@ jobs:
         env:
           SCALE: ${{ inputs.scale }}
           CRF: ${{ inputs.crf }}
-        run: npx remotion render "${{ inputs.entry }}" "${{ inputs.composition }}" out/video.mp4 --codec h264 --crf "$CRF" --scale "$SCALE" --audio-codec aac
+          FRAMES_RANGE: ${{ inputs.frames_range }}
+        run: |
+          EXTRA=""
+          if [ -n "$FRAMES_RANGE" ]; then EXTRA="--frames=$FRAMES_RANGE"; fi
+          npx remotion render "${{ inputs.entry }}" "${{ inputs.composition }}" out/video.mp4 --codec h264 --crf "$CRF" --scale "$SCALE" --audio-codec aac $EXTRA
       - name: Mux final audio (if mix present)
-        if: ${{ inputs.mode == 'render' && hashFiles('public/audio/final_mix.wav') != '' }}
+        if: ${{ inputs.mode == 'render' && inputs.frames_range == '' && hashFiles('public/audio/final_mix.wav') != '' }}
         run: |
           ffmpeg -y -i out/video.mp4 -i public/audio/final_mix.wav -c:v copy -c:a aac -b:a 192k -shortest out/final.mp4
       - uses: actions/upload-artifact@v4
