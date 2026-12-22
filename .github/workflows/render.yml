@@ -57,10 +57,11 @@ jobs:
         run: |
           EXTRA=""
           if [ -n "$FRAMES_RANGE" ]; then EXTRA="--frames=$FRAMES_RANGE"; fi
-          npx remotion render "${{ inputs.entry }}" "${{ inputs.composition }}" out/video.mp4 --codec h264 --crf "$CRF" --scale "$SCALE" --audio-codec aac $EXTRA
+          npx remotion render "${{ inputs.entry }}" "${{ inputs.composition }}" out/video.mp4 --codec h264 --crf "$CRF" --scale "$SCALE" --audio-codec aac --timeout=180000 $EXTRA
       - name: Mux final audio (if mix present)
         if: ${{ inputs.mode == 'render' && inputs.frames_range == '' && hashFiles('public/audio/final_mix.wav') != '' }}
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           ffmpeg -y -i out/video.mp4 -i public/audio/final_mix.wav -c:v copy -c:a aac -b:a 192k -shortest out/final.mp4
       - uses: actions/upload-artifact@v4
         with:
